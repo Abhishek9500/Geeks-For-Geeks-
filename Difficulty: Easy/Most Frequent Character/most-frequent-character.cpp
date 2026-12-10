@@ -1,23 +1,25 @@
 class Solution {
   public:
-    char getMaxOccuringChar(string& s) {
-        //  code here
-        vector<int>Freq(256,0);
-        for(char ch:s){
-            Freq[ch-'a']++;
+    char maxOccurringChar(string& s) {
+        // code here
+        int n = s.size();
+        int freq[26] = {0};
+        
+        for(char ch : s){
+            freq[ch - 'a']++;
         }
         
-        int maxFreq=0;
-        char result='a';
-        
+        int maxFreq = 0;
+        char ans = 'a';
         
         for(int i=0;i<26;i++){
-            if(Freq[i]>maxFreq){
-                maxFreq=Freq[i];
-                result=char(i+'a');
+            if(freq[i]>maxFreq){
+                maxFreq = freq[i];
+                ans = i + 'a';
             }
         }
-        return result;
+        
+        return ans;
         
     }
 };
